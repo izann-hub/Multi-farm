@@ -356,11 +356,7 @@ getgenv().CYCLE_COUNT = 0
 getgenv().AutoAntiDeath = true
 getgenv().AutoRejoiner = true
 
-local RemoteEvent = ReplicatedStorage:WaitForChild("RemoteEvents"):WaitForChild("ReliableRemoteEvent")
 local originalGravity = Workspace.Gravity
-
-local RemoteEvents   = ReplicatedStorage:WaitForChild("RemoteEvents", 10)
-local ReliableRemote = RemoteEvents and RemoteEvents:WaitForChild("ReliableRemoteEvent", 10)
 local RELIABLE_ARG_SPAWN_MOTOR = buffer.fromstring("\015\001\001")
 
 -- ============================================================
@@ -630,6 +626,14 @@ RunService.Heartbeat:Connect(function()
 end)
 
 print("✅ XPISS STORE UI loaded")
+
+-- Remote dicari SETELAH UI tampil (tidak blocking UI)
+local RemoteEvents   = ReplicatedStorage:WaitForChild("RemoteEvents", 15)
+local ReliableRemote = RemoteEvents and RemoteEvents:WaitForChild("ReliableRemoteEvent", 15)
+local RemoteEvent    = ReliableRemote
+if not ReliableRemote then
+    warn("[XPISS] RemoteEvents tidak ditemukan - pastikan kamu di game yang benar.")
+end
 
 -- ============================================================
 -- FARM LOGIC (separate scope)

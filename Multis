@@ -149,7 +149,7 @@ print("✅ HYPHON EMULATOR BYPASS ACTIVE")
 -- ============================================================
 -- 🎨 NUGI STORE UI (New Library)
 -- ============================================================
-local Library = loadstring(game:HttpGet("https://gist.githubusercontent.com/ZYUU1/0db3adc42b11e4b79a33289074781244/raw/057235c3c5cdffd57e789e0017522c1b5b331893/gistfile1.lua"))()
+local Library = loadstring(game:HttpGet("https://gist.githubusercontent.com/izann-hub/5c7f6abc23472af0a292ac81f71843a4/raw/a37f4e4a065a1c35040ea77d3c38308037b1ce1e/Uipiss.lua"))()
 
 -- 🎨 Set accent color #3A5469 = RGB(58, 84, 105)
 pcall(function()

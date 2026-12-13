@@ -568,6 +568,8 @@ local function makeStatLabel(displayName, statKey, formatter)
     return stat
 end
 
+local StatusStat = StatsSection:AddStat("StatStatus", { Text = "Status", Default = "Loading...", IgnoreConfig = true })
+
 makeStatLabel("Runtime", "Runtime", function(v)
     local st = getgenv().FarmStartTime
     if not st then return "00:00:00" end
@@ -581,6 +583,22 @@ makeStatLabel("Marshmallows Sold", "Marshmallows Sold")
 
 task.spawn(function()
     while UiAlive do
+        pcall(function()
+            local gv = getgenv()
+            local txt, col
+            if not gv.XPISS_REMOTE_CHECKED then
+                txt, col = "Mencari RemoteEvents...", WHITE
+            elseif not gv.XPISS_REMOTE_OK then
+                txt, col = "RemoteEvents tidak ada (map salah?)", Color3.fromRGB(220, 80, 80)
+            elseif not gv.MF_Start then
+                txt, col = "Memuat farm logic...", WHITE
+            elseif gv.RUNNING then
+                txt, col = "FARMING | Cycle " .. tostring(gv.CYCLE_COUNT), Color3.fromRGB(92, 184, 128)
+            else
+                txt, col = "Siap (aktifkan farm)", PURPLE
+            end
+            StatusStat:SetValue(txt, col)
+        end)
         for name, entry in pairs(statLabels) do
             local v = Configuration.Statistics[entry.statKey] or 0
             local text
@@ -631,6 +649,8 @@ print("✅ XPISS STORE UI loaded")
 local RemoteEvents   = ReplicatedStorage:WaitForChild("RemoteEvents", 15)
 local ReliableRemote = RemoteEvents and RemoteEvents:WaitForChild("ReliableRemoteEvent", 15)
 local RemoteEvent    = ReliableRemote
+getgenv().XPISS_REMOTE_OK = ReliableRemote ~= nil
+getgenv().XPISS_REMOTE_CHECKED = true
 if not ReliableRemote then
     warn("[XPISS] RemoteEvents tidak ditemukan - pastikan kamu di game yang benar.")
 end
